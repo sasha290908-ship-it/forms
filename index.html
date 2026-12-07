@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Форми</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f5;
+    margin: 0;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+    color: #2c3e50;
+}
+.blok {
+    background: white;
+    width: 600px;
+    margin: 20px auto;
+    padding: 15px 25px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+h2 {
+    color: #34628a;
+    font-size: 20px;
+}
+label {
+    display: inline-block;
+    margin: 5px 0;
+}
+input[type=text], input[type=email], input[type=password], input[type=number], input[type=tel], input[type=date], select, textarea {
+    width: 95%;
+    padding: 5px;
+    margin-bottom: 8px;
+    border: 1px solid #999;
+    border-radius: 4px;
+}
+input[type=submit], input[type=reset], button {
+    padding: 6px 14px;
+    margin: 5px 5px 5px 0;
+    background: #34628a;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+button:hover, input[type=submit]:hover, input[type=reset]:hover {
+    background: #234560;
+}
+fieldset {
+    margin-bottom: 10px;
+    border: 1px solid #aaa;
+}
+.rez {
+    margin-top: 8px;
+    font-weight: bold;
+    color: #1b6e2f;
+}
+footer {
+    text-align: center;
+    color: #777;
+    margin-top: 30px;
+}
+</style>
+</head>
+<body>
+
+<h1>Робота з формами</h1>
+
+<div class="blok">
+<h2>1. Форма реєстрації</h2>
+<form action="#" method="post">
+    <label for="name">Ім'я:</label><br>
+    <input type="text" id="name" name="name" placeholder="Введіть ім'я" required><br>
+    <label for="mail">Email:</label><br>
+    <input type="email" id="mail" name="mail" placeholder="example@gmail.com" required><br>
+    <label for="pass">Пароль:</label><br>
+    <input type="password" id="pass" name="pass" minlength="6" required><br>
+    <label for="tel">Телефон:</label><br>
+    <input type="tel" id="tel" name="tel" placeholder="+380..."><br>
+    <label for="birth">Дата народження:</label><br>
+    <input type="date" id="birth" name="birth"><br>
+    <input type="submit" value="Зареєструватися">
+    <input type="reset" value="Очистити">
+</form>
+</div>
+
+<div class="blok">
+<h2>2. Анкета</h2>
+<form action="#">
+    <fieldset>
+        <legend>Стать</legend>
+        <input type="radio" id="m" name="stat" value="m"><label for="m">Чоловіча</label>
+        <input type="radio" id="w" name="stat" value="w"><label for="w">Жіноча</label>
+    </fieldset>
+    <fieldset>
+        <legend>Що вам цікаво?</legend>
+        <input type="checkbox" id="c1" name="hobi" value="sport"><label for="c1">Спорт</label>
+        <input type="checkbox" id="c2" name="hobi" value="games"><label for="c2">Ігри</label>
+        <input type="checkbox" id="c3" name="hobi" value="music"><label for="c3">Музика</label>
+        <input type="checkbox" id="c4" name="hobi" value="prog"><label for="c4">Програмування</label>
+    </fieldset>
+    <label for="misto">Місто:</label><br>
+    <select id="misto" name="misto">
+        <option value="kyiv">Київ</option>
+        <option value="lviv">Львів</option>
+        <option value="odesa">Одеса</option>
+        <option value="kharkiv">Харків</option>
+        <option value="dnipro">Дніпро</option>
+    </select><br>
+    <label for="kurs">Курс:</label><br>
+    <select id="kurs" name="kurs" size="3">
+        <option>1 курс</option>
+        <option>2 курс</option>
+        <option selected>3 курс</option>
+        <option>4 курс</option>
+    </select><br>
+    <label for="vidguk">Коментар:</label><br>
+    <textarea id="vidguk" name="vidguk" rows="4" placeholder="Напишіть щось..."></textarea><br>
+    <input type="submit" value="Надіслати">
+</form>
+</div>
+
+<div class="blok">
+<h2>3. Інші елементи форм</h2>
+<form action="#">
+    <label for="kolir">Улюблений колір:</label>
+    <input type="color" id="kolir" name="kolir" value="#34628a"><br>
+    <label for="gucn">Гучність:</label>
+    <input type="range" id="gucn" name="gucn" min="0" max="100" value="50"><br>
+    <label for="file">Завантажити файл:</label>
+    <input type="file" id="file" name="file"><br>
+    <label for="kilk">Кількість:</label>
+    <input type="number" id="kilk" name="kilk" min="1" max="10" value="1" style="width:80px"><br>
+    <label for="sait">Сайт:</label>
+    <input type="url" id="sait" name="sait" placeholder="https://" style="width:300px"><br>
+    <input type="hidden" name="id" value="123">
+    <button type="button" disabled>Неактивна кнопка</button>
+</form>
+</div>
+
+<div class="blok">
+<h2>4. Калькулятор</h2>
+<form onsubmit="return false">
+    <input type="number" id="a" placeholder="Перше число">
+    <select id="dia" style="width:80px">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select>
+    <input type="number" id="b" placeholder="Друге число">
+    <button onclick="calc()">Порахувати</button>
+    <div class="rez" id="rez1"></div>
+</form>
+</div>
+
+<div class="blok">
+<h2>5. Факторіал числа</h2>
+<form onsubmit="return false">
+    <label for="n">Введіть число n:</label><br>
+    <input type="number" id="n" min="0">
+    <button onclick="fact()">Знайти n!</button>
+    <div class="rez" id="rez2"></div>
+</form>
+</div>
+
+<div class="blok">
+<h2>6. Парне чи непарне</h2>
+<form onsubmit="return false">
+    <label for="ch">Введіть ціле число:</label><br>
+    <input type="number" id="ch">
+    <button onclick="parne()">Перевірити</button>
+    <div class="rez" id="rez3"></div>
+</form>
+</div>
+
+<div class="blok">
+<h2>7. Площа трикутника за трьома сторонами</h2>
+<form onsubmit="return false">
+    <input type="number" id="s1" placeholder="Сторона a">
+    <input type="number" id="s2" placeholder="Сторона b">
+    <input type="number" id="s3" placeholder="Сторона c">
+    <button onclick="ploscha()">Обчислити</button>
+    <div class="rez" id="rez4"></div>
+</form>
+</div>
+
+<div class="blok">
+<h2>8. Переведення температури</h2>
+<form onsubmit="return false">
+    <input type="number" id="temp" placeholder="Температура">
+    <select id="typ">
+        <option value="c">Цельсій → Фаренгейт</option>
+        <option value="f">Фаренгейт → Цельсій</option>
+    </select>
+    <button onclick="temper()">Перевести</button>
+    <div class="rez" id="rez5"></div>
+</form>
+</div>
+
+<div class="blok">
+<h2>9. Максимальне з масиву</h2>
+<form onsubmit="return false">
+    <label for="mas">Введіть числа через кому:</label><br>
+    <input type="text" id="mas" placeholder="5, 12, 3, 8">
+    <button onclick="maxim()">Знайти</button>
+    <div class="rez" id="rez6"></div>
+</form>
+</div>
+
+<footer>Баранов Олександр, ІПЗ-24-1.ФМБ</footer>
+
+<script>
+function calc() {
+    let a = parseFloat(document.getElementById("a").value);
+    let b = parseFloat(document.getElementById("b").value);
+    let d = document.getElementById("dia").value;
+    let r;
+    if (isNaN(a) || isNaN(b)) {
+        document.getElementById("rez1").innerHTML = "Введіть обидва числа";
+        return;
+    }
+    if (d == "+") r = a + b;
+    else if (d == "-") r = a - b;
+    else if (d == "*") r = a * b;
+    else {
+        if (b == 0) {
+            document.getElementById("rez1").innerHTML = "На нуль ділити не можна";
+            return;
+        }
+        r = a / b;
+    }
+    document.getElementById("rez1").innerHTML = "Результат: " + r;
+}
+
+function fact() {
+    let n = parseInt(document.getElementById("n").value);
+    if (isNaN(n) || n < 0) {
+        document.getElementById("rez2").innerHTML = "Неправильне число";
+        return;
+    }
+    let f = 1;
+    for (let i = 2; i <= n; i++) {
+        f = f * i;
+    }
+    document.getElementById("rez2").innerHTML = n + "! = " + f;
+}
+
+function parne() {
+    let x = parseInt(document.getElementById("ch").value);
+    if (isNaN(x)) {
+        document.getElementById("rez3").innerHTML = "Введіть число";
+        return;
+    }
+    if (x % 2 == 0) document.getElementById("rez3").innerHTML = x + " - парне";
+    else document.getElementById("rez3").innerHTML = x + " - непарне";
+}
+
+function ploscha() {
+    let a = parseFloat(document.getElementById("s1").value);
+    let b = parseFloat(document.getElementById("s2").value);
+    let c = parseFloat(document.getElementById("s3").value);
+    if (a + b <= c || a + c <= b || b + c <= a || a <= 0 || b <= 0 || c <= 0) {
+        document.getElementById("rez4").innerHTML = "Такого трикутника не існує";
+        return;
+    }
+    let p = (a + b + c) / 2;
+    let s = Math.sqrt(p * (p - a) * (p - b) * (p - c));
+    document.getElementById("rez4").innerHTML = "S = " + s.toFixed(2);
+}
+
+function temper() {
+    let t = parseFloat(document.getElementById("temp").value);
+    let typ = document.getElementById("typ").value;
+    if (isNaN(t)) {
+        document.getElementById("rez5").innerHTML = "Введіть температуру";
+        return;
+    }
+    if (typ == "c") {
+        document.getElementById("rez5").innerHTML = t + " °C = " + (t * 9 / 5 + 32).toFixed(1) + " °F";
+    } else {
+        document.getElementById("rez5").innerHTML = t + " °F = " + ((t - 32) * 5 / 9).toFixed(1) + " °C";
+    }
+}
+
+function maxim() {
+    let s = document.getElementById("mas").value.split(",");
+    let max = -Infinity;
+    for (let i = 0; i < s.length; i++) {
+        let x = parseFloat(s[i]);
+        if (!isNaN(x) && x > max) max = x;
+    }
+    if (max == -Infinity) document.getElementById("rez6").innerHTML = "Немає чисел";
+    else document.getElementById("rez6").innerHTML = "Максимальне: " + max;
+}
+</script>
+
+</body>
+</html>
